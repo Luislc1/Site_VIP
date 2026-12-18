@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Baixar Atléticas</title>
+  <meta name="theme-color" content="#0B0B0D">
+  <title>Baixar VIP: Ingressos e Eventos</title>
+  <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
 
   <script>
     function redirectToStore() {
@@ -20,18 +24,19 @@
       // iPhone / iPad / iPod
       if (/iPhone|iPad|iPod/i.test(userAgent)) {
         window.location.replace(
-          'https://apps.apple.com/app/atl%C3%A9ticas/id6785540429'
+          'https://apps.apple.com/br/app/id6785540429'
         );
         return;
       }
 
       // Computador ou dispositivo desconhecido
       document.getElementById('loading').innerHTML = `
-        <h1>Baixe o Atléticas</h1>
+        <img src="../assets/logo/vip_logo_dourado.svg" alt="VIP: Ingressos e Eventos" class="logo" width="180" height="87">
+        <h1>Baixe o VIP</h1>
         <p>Escolha sua plataforma:</p>
 
         <div class="buttons">
-          <a href="https://apps.apple.com/app/atl%C3%A9ticas/id6785540429">
+          <a href="https://apps.apple.com/br/app/id6785540429">
             App Store
           </a>
 
@@ -56,8 +61,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #0B0B0B;
-      color: white;
+      background: #0B0B0D;
+      color: #F5F2EA;
       font-family: Arial, sans-serif;
       text-align: center;
       padding: 24px;
@@ -67,12 +72,19 @@
       max-width: 400px;
     }
 
+    .logo {
+      display: block;
+      width: 180px;
+      height: auto;
+      margin: 0 auto 28px;
+    }
+
     h1 {
       margin-bottom: 12px;
     }
 
     p {
-      color: #aaa;
+      color: #B9B4A8;
       margin-bottom: 30px;
     }
 
@@ -86,10 +98,14 @@
       display: block;
       padding: 15px 25px;
       border-radius: 10px;
-      background: #E10000;
-      color: white;
+      background: #F2C24B;
+      color: #2A1D03;
       text-decoration: none;
       font-weight: bold;
+    }
+
+    a:hover {
+      background: #C8921E;
     }
   </style>
 </head>

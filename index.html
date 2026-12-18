@@ -5,12 +5,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Atléticas — O app que conecta estudantes aos melhores eventos universitários. Compre ingressos, descubra festas, campeonatos e muito mais." />
-  <meta property="og:title" content="Atléticas — Eventos Universitários" />
-  <meta property="og:description" content="Conecte-se aos melhores eventos universitários da sua região." />
-  <title>Atléticas — Eventos Universitários</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;900&family=Inter:wght@400;500;600&display=swap"
+    content="Ingressos de festas, shows e eventos de Rio Verde num app só. Compre, guarde no celular e entre com QR Code." />
+  <meta name="theme-color" content="#0B0B0D" />
+  <meta property="og:title" content="VIP: Ingressos e Eventos" />
+  <meta property="og:description"
+    content="Ingressos de festas, shows e eventos de Rio Verde num app só. Compre, guarde no celular e entre com QR Code." />
+  <meta property="og:image" content="https://site-atleticas.vercel.app/assets/social/og-image_1200x630.png" />
+  <title>VIP: Ingressos e Eventos — Rio Verde</title>
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/favicon/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap"
     rel="stylesheet" />
   <style>
     /* ─── RESET & TOKENS ─── */
@@ -23,16 +28,22 @@
     }
 
     :root {
-      --bg: #0B0B0B;
-      --bg-raised: #141414;
-      --bg-card: #1A1A1A;
-      --accent: #E10000;
-      --accent-dark: #B80000;
-      --text: #FFFFFF;
-      --text-sub: #C8C8C8;
-      --text-muted: #707070;
-      --border: #252525;
-      --font-d: 'Barlow Condensed', sans-serif;
+      --bg: #0B0B0D;
+      --bg-raised: #141416;
+      --bg-card: #1C1C1E;
+      --accent: #F2C24B;
+      /* Ouro VIP */
+      --accent-dark: #C8921E;
+      /* hover/pressed */
+      --accent-light: #FFF1B8;
+      --bulb: #FFC21A;
+      --on-accent: #2A1D03;
+      /* texto sobre dourado */
+      --text: #F5F2EA;
+      --text-sub: #D8D3C7;
+      --text-muted: #B9B4A8;
+      --border: #2A2A2E;
+      --font-d: 'Bebas Neue', sans-serif;
       --font-b: 'Inter', sans-serif;
       --r: 14px;
     }
@@ -54,6 +65,11 @@
       text-decoration: none;
     }
 
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
     /* ─── NAV ─── */
     nav {
       position: fixed;
@@ -65,19 +81,21 @@
       align-items: center;
       justify-content: space-between;
       padding: 18px 40px;
-      background: rgba(11, 11, 11, 0.85);
+      background: rgba(11, 11, 13, 0.85);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
     nav img {
-      height: 28px;
-      opacity: 0.9;
+      display: block;
+      height: 36px;
+      width: auto;
     }
 
     nav ul {
       list-style: none;
       display: flex;
+      align-items: center;
       gap: 32px;
     }
 
@@ -95,7 +113,7 @@
 
     .nav-cta {
       background: var(--accent);
-      color: #fff !important;
+      color: var(--on-accent) !important;
       padding: 9px 20px;
       border-radius: 8px;
       font-size: 13px !important;
@@ -110,28 +128,27 @@
     }
 
     /* ─── HERO ─── */
+    /* Mobile primeiro: texto centralizado e celulares abaixo.
+       A partir de 900px: duas colunas, texto à esquerda. */
     .hero {
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 140px 24px 100px;
+      padding: 136px 20px 88px;
       position: relative;
       overflow: hidden;
     }
 
-    /* Assinatura visual: glow pulsante vermelho atrás da logo */
+    /* Brilho dourado atrás dos celulares */
     .hero::before {
       content: '';
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 70% 45% at 50% 42%,
-          rgba(225, 0, 0, .28) 0%,
-          rgba(225, 0, 0, .06) 45%,
-          transparent 68%);
+        radial-gradient(ellipse 80% 40% at 50% 74%,
+          rgba(242, 194, 75, .16) 0%,
+          rgba(242, 194, 75, .04) 45%,
+          transparent 70%);
       animation: glow-pulse 5s ease-in-out infinite;
       pointer-events: none;
     }
@@ -162,36 +179,55 @@
       pointer-events: none;
     }
 
-    .hero-logo {
-      width: min(380px, 74vw);
-      position: relative;
-      z-index: 2;
-      margin-bottom: 44px;
-      filter: drop-shadow(0 0 48px rgba(225, 0, 0, .45));
-      animation: float 6s ease-in-out infinite;
+    /* Fileira de lâmpadas de letreiro (estática, sem piscar) */
+    .hero-bulbs {
+      position: absolute;
+      top: 96px;
+      left: 0;
+      right: 0;
+      height: 14px;
+      z-index: 1;
+      background:
+        radial-gradient(circle,
+          var(--bulb) 3px,
+          rgba(255, 194, 26, .18) 3.5px,
+          rgba(255, 194, 26, 0) 7px) center / 24px 14px repeat-x;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+      pointer-events: none;
     }
 
-    @keyframes float {
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      gap: 56px;
+      text-align: center;
+    }
 
-      0%,
-      100% {
-        transform: translateY(0);
-      }
+    .hero-text {
+      max-width: 560px;
+    }
 
-      50% {
-        transform: translateY(-8px);
-      }
+    .hero-logo {
+      display: block;
+      width: clamp(150px, 40vw, 210px);
+      height: auto;
+      margin: 0 auto 36px;
     }
 
     .hero-tagline {
       font-family: var(--font-d);
-      font-size: clamp(44px, 9vw, 88px);
-      font-weight: 900;
+      font-size: clamp(50px, 13vw, 96px);
+      font-weight: 400;
       text-transform: uppercase;
-      letter-spacing: .025em;
-      line-height: 1;
-      position: relative;
-      z-index: 2;
+      letter-spacing: 1px;
+      line-height: .95;
       margin-bottom: 22px;
     }
 
@@ -203,10 +239,8 @@
     .hero-sub {
       font-size: clamp(16px, 2.4vw, 19px);
       color: var(--text-sub);
-      max-width: 540px;
-      position: relative;
-      z-index: 2;
-      margin-bottom: 52px;
+      max-width: 500px;
+      margin: 0 auto 40px;
     }
 
     .hero-badges {
@@ -214,8 +248,6 @@
       gap: 14px;
       justify-content: center;
       flex-wrap: wrap;
-      position: relative;
-      z-index: 2;
     }
 
     .badge {
@@ -243,6 +275,7 @@
       display: flex;
       flex-direction: column;
       line-height: 1.2;
+      text-align: left;
     }
 
     .badge-label small {
@@ -260,6 +293,73 @@
       background: var(--bg-card);
       color: var(--text);
       border: 1px solid var(--border);
+    }
+
+    /* Dois celulares sobrepostos: eventos atrás (inclinado), ingresso na frente */
+    .hero-phones {
+      position: relative;
+      width: min(86%, 330px);
+      aspect-ratio: 330 / 460;
+    }
+
+    .hero-phones img {
+      position: absolute;
+      width: 58%;
+      height: auto;
+    }
+
+    .hero-phones .phone-back {
+      left: 2%;
+      top: 0;
+      transform: rotate(-6deg);
+    }
+
+    .hero-phones .phone-front {
+      right: 0;
+      bottom: 0;
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        padding: 140px 40px 100px;
+      }
+
+      .hero::before {
+        background:
+          radial-gradient(ellipse 45% 60% at 72% 52%,
+            rgba(242, 194, 75, .16) 0%,
+            rgba(242, 194, 75, .04) 45%,
+            transparent 70%);
+      }
+
+      .hero-inner {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+        align-items: center;
+        justify-items: start;
+        gap: 40px;
+        text-align: left;
+      }
+
+      .hero-logo {
+        margin: 0 0 40px;
+      }
+
+      .hero-tagline {
+        font-size: clamp(64px, 7vw, 100px);
+      }
+
+      .hero-sub {
+        margin: 0 0 44px;
+      }
+
+      .hero-badges {
+        justify-content: flex-start;
+      }
+
+      .hero-phones {
+        width: min(100%, 460px);
+        justify-self: center;
+      }
     }
 
     /* ─── DIVIDERS ─── */
@@ -282,21 +382,21 @@
 
     .eyebrow {
       font-family: var(--font-d);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .22em;
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: 1px;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .sec-title {
       font-family: var(--font-d);
-      font-size: clamp(34px, 5.5vw, 60px);
-      font-weight: 900;
+      font-size: clamp(40px, 6vw, 68px);
+      font-weight: 400;
       text-transform: uppercase;
-      letter-spacing: .025em;
-      line-height: 1.05;
+      letter-spacing: 1px;
+      line-height: 1;
       margin-bottom: 16px;
     }
 
@@ -343,18 +443,22 @@
       background: var(--bg-card);
     }
 
+    /* Ícones de traço: stroke-width 1.5 no viewBox 24 = 2px a 32px */
     .f-icon {
-      font-size: 34px;
-      margin-bottom: 18px;
       display: block;
+      width: 32px;
+      height: 32px;
+      color: var(--accent);
+      margin-bottom: 18px;
     }
 
     .f-title {
       font-family: var(--font-d);
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 26px;
+      font-weight: 400;
       text-transform: uppercase;
-      letter-spacing: .04em;
+      letter-spacing: 1px;
+      line-height: 1.1;
       margin-bottom: 8px;
     }
 
@@ -362,6 +466,53 @@
       font-size: 14px;
       color: var(--text-muted);
       line-height: 1.75;
+    }
+
+    /* Faixa de telas do app: rolagem horizontal no mobile, grade a partir de 720px */
+    .shots {
+      display: flex;
+      gap: 20px;
+      margin: 64px -24px 0;
+      padding: 0 24px 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .shot {
+      flex: 0 0 min(62vw, 240px);
+      scroll-snap-align: center;
+      text-align: center;
+    }
+
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .shot figcaption {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    @media (min-width: 720px) {
+      .shots {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 32px;
+        margin: 72px 0 0;
+        padding: 0;
+        overflow: visible;
+      }
+
+      .shot {
+        width: 100%;
+        max-width: 260px;
+        justify-self: center;
+      }
     }
 
     /* ─── ABOUT / MARKETING ─── */
@@ -392,10 +543,11 @@
 
     .about-quote blockquote {
       font-family: var(--font-d);
-      font-size: clamp(28px, 4vw, 48px);
-      font-weight: 900;
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 400;
       text-transform: uppercase;
-      line-height: 1.1;
+      letter-spacing: 1px;
+      line-height: 1;
       color: var(--text);
     }
 
@@ -451,16 +603,28 @@
     }
 
     .support-icon {
-      font-size: 44px;
-      margin-bottom: 20px;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+
+    .support-icon svg {
+      width: 32px;
+      height: 32px;
     }
 
     .support-card h3 {
       font-family: var(--font-d);
-      font-size: 30px;
-      font-weight: 700;
+      font-size: 34px;
+      font-weight: 400;
       text-transform: uppercase;
-      letter-spacing: .04em;
+      letter-spacing: 1px;
       margin-bottom: 12px;
     }
 
@@ -472,13 +636,15 @@
 
     .btn-email {
       display: inline-block;
+      max-width: 100%;
       background: var(--accent);
-      color: #fff;
+      color: var(--on-accent);
       padding: 15px 36px;
       border-radius: 10px;
       font-weight: 600;
       font-size: 15px;
       letter-spacing: .02em;
+      overflow-wrap: anywhere;
       transition: background .2s, transform .15s;
     }
 
@@ -498,9 +664,9 @@
 
     .privacy-box h3 {
       font-family: var(--font-d);
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: .12em;
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 1px;
       text-transform: uppercase;
       color: var(--accent);
       margin: 32px 0 10px;
@@ -534,9 +700,10 @@
     }
 
     footer img {
-      height: 24px;
-      opacity: .45;
-      margin-bottom: 18px;
+      display: block;
+      height: 32px;
+      width: auto;
+      margin: 0 auto 18px;
     }
 
     footer p {
@@ -589,8 +756,19 @@
         padding: 16px 20px;
       }
 
+      .hero-bulbs {
+        top: 88px;
+      }
+
       section {
         padding: 72px 20px;
+      }
+
+      .shots {
+        margin-left: -20px;
+        margin-right: -20px;
+        padding-left: 20px;
+        padding-right: 20px;
       }
 
       .f-grid {
@@ -610,15 +788,22 @@
         padding: 40px 24px;
       }
 
+      .btn-email {
+        padding: 15px 22px;
+        font-size: 14px;
+      }
+
       .privacy-box {
         padding: 32px 22px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
 
-      .hero::before,
-      .hero-logo {
+      .hero::before {
         animation: none;
       }
     }
@@ -629,7 +814,8 @@
 
   <!-- ─── NAVIGATION ─── -->
   <nav>
-    <img src="assets/splash.png" alt="Atléticas" />
+    <a href="#inicio"><img src="assets/logo/vip_horizontal_dourado.svg" alt="VIP: Ingressos e Eventos" width="157"
+        height="36" /></a>
     <ul>
       <li><a href="#recursos">Recursos</a></li>
       <li><a href="#sobre">Sobre</a></li>
@@ -641,44 +827,58 @@
 
   <!-- ─── HERO ─── -->
   <section class="hero" id="inicio">
-    <img src="assets/splash.png" alt="Atléticas" class="hero-logo" />
+    <div class="hero-bulbs" aria-hidden="true"></div>
 
-    <h1 class="hero-tagline">
-      Seus eventos<br /><em>universitários</em><br />em um app
-    </h1>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <img src="assets/logo/vip_logo_dourado.svg" alt="VIP: Ingressos e Eventos" class="hero-logo" width="210"
+          height="102" />
 
-    <p class="hero-sub">
-      Conecte-se às festas, campeonatos e eventos das atléticas da sua região.
-      Do ingresso à entrada, tudo em um só lugar.
-    </p>
+        <h1 class="hero-tagline">
+          Todos os rolês<br /><em>de Rio Verde</em><br />num app só
+        </h1>
 
-    <div class="hero-badges">
-      <a href="https://apps.apple.com/app/atl%C3%A9ticas/id6785540429" class="badge badge-apple" aria-label="Baixar na App Store">
-        <svg width="24" height="29" viewBox="0 0 24 29" fill="none" aria-hidden="true">
-          <path
-            d="M19.55 15.28c-.03-3.4 2.78-5.04 2.9-5.12-1.58-2.31-4.04-2.63-4.91-2.66-2.1-.21-4.1 1.24-5.16 1.24-1.07 0-2.72-1.21-4.47-1.18-2.3.04-4.43 1.34-5.62 3.39C-.83 14.9.94 21.3 3.3 24.79c1.17 1.69 2.56 3.57 4.37 3.51 1.76-.07 2.42-1.13 4.55-1.13 2.11 0 2.72 1.13 4.57 1.1 1.9-.04 3.09-1.71 4.24-3.41a16.4 16.4 0 0 0 1.93-3.95c-.05-.02-3.7-1.42-3.73-5.63z"
-            fill="currentColor" />
-          <path
-            d="M16.45 5.35c.97-1.18 1.62-2.8 1.44-4.43-1.39.06-3.1.93-4.1 2.08-.9 1.04-1.69 2.72-1.48 4.33 1.56.12 3.14-.79 4.14-1.98z"
-            fill="currentColor" />
-        </svg>
-        <span class="badge-label">
-          <small>Disponível na</small>
-          <strong>App Store</strong>
-        </span>
-      </a>
-      <a href="https://play.google.com/store/apps/details?id=com.atleticas.app" class="badge badge-android">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10" />
-          <line x1="12" y1="8" x2="12" y2="16" />
-          <line x1="8" y1="12" x2="16" y2="12" />
-        </svg>
-        <span class="badge-label">
-          <small>Disponível no</small>
-          <strong>Google Play</strong>
-        </span>
-      </a>
+        <p class="hero-sub">
+          Compre ingressos de festas, shows e eventos da cidade, guarde tudo no celular e entre com QR Code.
+        </p>
+
+        <div class="hero-badges">
+          <a href="https://apps.apple.com/br/app/id6785540429" class="badge badge-apple"
+            aria-label="Baixar na App Store">
+            <svg width="24" height="29" viewBox="0 0 24 29" fill="none" aria-hidden="true">
+              <path
+                d="M19.55 15.28c-.03-3.4 2.78-5.04 2.9-5.12-1.58-2.31-4.04-2.63-4.91-2.66-2.1-.21-4.1 1.24-5.16 1.24-1.07 0-2.72-1.21-4.47-1.18-2.3.04-4.43 1.34-5.62 3.39C-.83 14.9.94 21.3 3.3 24.79c1.17 1.69 2.56 3.57 4.37 3.51 1.76-.07 2.42-1.13 4.55-1.13 2.11 0 2.72 1.13 4.57 1.1 1.9-.04 3.09-1.71 4.24-3.41a16.4 16.4 0 0 0 1.93-3.95c-.05-.02-3.7-1.42-3.73-5.63z"
+                fill="currentColor" />
+              <path
+                d="M16.45 5.35c.97-1.18 1.62-2.8 1.44-4.43-1.39.06-3.1.93-4.1 2.08-.9 1.04-1.69 2.72-1.48 4.33 1.56.12 3.14-.79 4.14-1.98z"
+                fill="currentColor" />
+            </svg>
+            <span class="badge-label">
+              <small>Disponível na</small>
+              <strong>App Store</strong>
+            </span>
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.atleticas.app" class="badge badge-android">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="16" />
+              <line x1="8" y1="12" x2="16" y2="12" />
+            </svg>
+            <span class="badge-label">
+              <small>Disponível no</small>
+              <strong>Google Play</strong>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-phones">
+        <img src="assets/mockups/mockup_eventos.png" class="phone-back" width="1000" height="2031"
+          alt="Tela inicial do app VIP com filtros por cidade, Para você e Hoje, e um evento em destaque" />
+        <img src="assets/mockups/mockup_ingresso.png" class="phone-front" width="1000" height="2031"
+          alt="Ingresso digital no app VIP com QR Code e status válido" />
+      </div>
     </div>
   </section>
 
@@ -689,45 +889,104 @@
     <div class="wrap">
       <p class="eyebrow">Recursos</p>
       <h2 class="sec-title">Tudo que você precisa,<br />no bolso</h2>
-      <p class="sec-sub">Uma plataforma completa para viver o melhor da vida universitária sem perder nenhum evento.</p>
+      <p class="sec-sub">Do evento em destaque até a portaria, sem fila e sem papel.</p>
 
       <div class="f-grid">
         <div class="f-card">
-          <span class="f-icon">🎟️</span>
-          <h3 class="f-title">Compra de Ingressos</h3>
-          <p class="f-desc">Compre ingressos de forma rápida e segura, diretamente pelo app — sem filas, sem
-            complicação.</p>
+          <svg class="f-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+            <path d="M13 5v2" />
+            <path d="M13 17v2" />
+            <path d="M13 11v2" />
+          </svg>
+          <h3 class="f-title">Compra de ingressos</h3>
+          <p class="f-desc">Compre pelo app em poucos toques, com pagamento seguro.</p>
         </div>
         <div class="f-card">
-          <span class="f-icon">📱</span>
-          <h3 class="f-title">Ingresso Digital</h3>
-          <p class="f-desc">Acesse seus ingressos diretamente pelo aplicativo. Sem papel, sem impressão, sem perder
-            nada.</p>
+          <svg class="f-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="5" height="5" x="3" y="3" rx="1" />
+            <rect width="5" height="5" x="16" y="3" rx="1" />
+            <rect width="5" height="5" x="3" y="16" rx="1" />
+            <path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+            <path d="M21 21v.01" />
+            <path d="M12 7v3a2 2 0 0 1-2 2H7" />
+            <path d="M3 12h.01" />
+            <path d="M12 3h.01" />
+            <path d="M12 16v.01" />
+            <path d="M16 12h1" />
+            <path d="M21 12v.01" />
+            <path d="M12 21v-1" />
+          </svg>
+          <h3 class="f-title">Ingresso com QR Code</h3>
+          <p class="f-desc">Seu ingresso fica no celular, pronto para mostrar na entrada.</p>
         </div>
         <div class="f-card">
-          <span class="f-icon">📍</span>
-          <h3 class="f-title">Eventos Próximos</h3>
-          <p class="f-desc">Descubra eventos perto de você e fique por dentro das melhores festas universitárias da
-            região.</p>
+          <svg class="f-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m16 3 4 4-4 4" />
+            <path d="M20 7H4" />
+            <path d="m8 21-4-4 4-4" />
+            <path d="M4 17h16" />
+          </svg>
+          <h3 class="f-title">Transfira ou revenda</h3>
+          <p class="f-desc">Não vai mais? Mande para um amigo ou coloque à venda pelo app.</p>
         </div>
         <div class="f-card">
-          <span class="f-icon">🗓️</span>
-          <h3 class="f-title">Informações Atualizadas</h3>
-          <p class="f-desc">Receba datas, horários e locais sempre atualizados sobre os eventos que você quer
-            participar.</p>
+          <svg class="f-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path
+              d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+          </svg>
+          <h3 class="f-title">Apple e Google Wallet</h3>
+          <p class="f-desc">Salve o ingresso na Wallet do iPhone ou no Google Wallet do Android e tenha ele à mão na
+            entrada.</p>
         </div>
         <div class="f-card">
-          <span class="f-icon">⚡</span>
-          <h3 class="f-title">Processo Simples</h3>
-          <p class="f-desc">Interface intuitiva e processo de compra descomplicado. Da descoberta ao ingresso em poucos
-            toques.</p>
+          <svg class="f-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path
+              d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <h3 class="f-title">Eventos da cidade</h3>
+          <p class="f-desc">Veja os destaques e filtre por cidade, hoje ou fim de semana.</p>
         </div>
         <div class="f-card">
-          <span class="f-icon">🏆</span>
-          <h3 class="f-title">Todos os Eventos</h3>
-          <p class="f-desc">Festas, open bars, campeonatos, churrascos e recepções de calouros — tudo em uma única
-            plataforma.</p>
+          <svg class="f-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+            <path d="M4 22h16" />
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+          </svg>
+          <h3 class="f-title">Ranking das atléticas</h3>
+          <p class="f-desc">Acompanhe qual atlética tem mais membros e chame a galera.</p>
         </div>
+      </div>
+
+      <div class="shots" role="region" aria-label="Telas do app" tabindex="0">
+        <figure class="shot">
+          <img src="assets/mockups/mockup_transferir_revender.png" width="1000" height="2031" loading="lazy"
+            decoding="async"
+            alt="Tela do ingresso com os botões Transferir Ingresso, Revender Ingresso e Adicionar ao Apple Wallet" />
+          <figcaption>Transfira, revenda ou salve na Wallet</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/mockups/mockup_ranking.png" width="1000" height="2031" loading="lazy" decoding="async"
+            alt="Ranking das Atléticas no app, ordenado pelo número de membros" />
+          <figcaption>Ranking das atléticas</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/mockups/mockup_login.png" width="1000" height="2031" loading="lazy" decoding="async"
+            alt="Tela de login do app VIP com a opção Visualizar eventos sem login" />
+          <figcaption>Veja os eventos mesmo sem login</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -737,33 +996,32 @@
   <!-- ─── ABOUT / MARKETING ─── -->
   <section id="sobre">
     <div class="wrap">
-      <p class="eyebrow">Sobre o App</p>
-      <h2 class="sec-title">Para quem vive<br />a vida universitária</h2>
+      <p class="eyebrow">Sobre o app</p>
+      <h2 class="sec-title">Para quem<br />não perde um rolê</h2>
 
       <div class="about-grid">
         <div class="about-body">
           <p>
-            Atléticas é o aplicativo que conecta estudantes aos principais eventos universitários da sua região.
+            O VIP: Ingressos e Eventos é o app de ingressos de Rio Verde. Festas, shows, open bars, campeonatos e
+            calouradas da cidade ficam num lugar só.
           </p>
           <p>
-            Encontre festas, open bars, campeonatos, churrascos, recepções de calouros e outros eventos organizados
-            pelas atléticas — tudo em uma única plataforma.
+            As atléticas continuam com a cara delas: eventos próprios, carteirinha de associado e ranking.
           </p>
           <p>
-            Seja para curtir uma festa, participar de um campeonato ou acompanhar os eventos da sua atlética, o
-            Atléticas facilita toda a experiência, desde a descoberta do evento até a entrada.
+            Do momento em que você descobre o evento até a entrada, tudo acontece pelo app.
           </p>
           <p>
-            Baixe agora e nunca mais perca os melhores eventos universitários.
+            Baixe agora e garanta seu ingresso.
           </p>
 
           <div class="tags">
             <span class="tag">Festas</span>
+            <span class="tag">Shows</span>
             <span class="tag">Open Bar</span>
             <span class="tag">Campeonatos</span>
-            <span class="tag">Churrasco</span>
             <span class="tag">Calourada</span>
-            <span class="tag">Eventos Universitários</span>
+            <span class="tag">Rio Verde</span>
           </div>
         </div>
 
@@ -771,7 +1029,7 @@
           <blockquote>
             "Da descoberta<br />do evento<br />até a<br /><span>entrada."</span>
           </blockquote>
-          <cite>— Atléticas App</cite>
+          <cite>— VIP: Ingressos e Eventos</cite>
         </div>
       </div>
     </div>
@@ -788,7 +1046,13 @@
         do app.</p>
 
       <div class="support-card">
-        <div class="support-icon">✉️</div>
+        <div class="support-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+        </div>
         <h3>Fale com a gente</h3>
         <p>
           Tem alguma dúvida ou problema? Entre em contato por e-mail e retornaremos o mais rápido possível.
@@ -810,11 +1074,11 @@
       <p class="sec-sub">Transparência sobre como coletamos e usamos seus dados.</p>
 
       <div class="privacy-box">
-        <p>Última atualização: junho de 2026</p>
+        <p>Última atualização: dezembro de 2026</p>
 
         <h3>1. Dados Coletados</h3>
-        <p>O aplicativo Atléticas coleta as seguintes informações para proporcionar uma experiência personalizada e
-          segura:</p>
+        <p>O aplicativo VIP: Ingressos e Eventos coleta as seguintes informações para proporcionar uma experiência
+          personalizada e segura:</p>
         <ul>
           <li>Dados de cadastro: nome, e-mail e informações de conta</li>
           <li>Dados de uso: interações com o app e eventos consultados</li>
@@ -856,8 +1120,8 @@
 
   <!-- ─── FOOTER ─── -->
   <footer>
-    <img src="assets/splash.png" alt="Atléticas" />
-    <p>© 2026 Atléticas. Todos os direitos reservados.</p>
+    <img src="assets/logo/vip_horizontal_dourado.svg" alt="VIP: Ingressos e Eventos" width="139" height="32" />
+    <p>© 2026 VIP: Ingressos e Eventos. Todos os direitos reservados.</p>
     <p>
       <a href="#suporte">Suporte</a>
       &nbsp;·&nbsp;
